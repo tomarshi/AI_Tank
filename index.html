@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AI Tank Workshop Registration</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <h2>Register for AI Tank Workshop</h2>
+    <form id="registrationForm">
+      <input type="text" name="name" placeholder="Full Name" required />
+      <input type="email" name="email" placeholder="Email Address" required />
+      <input type="text" name="college" placeholder="College Name" required />
+      <textarea name="interest" placeholder="Why do you want to attend?" required></textarea>
+      <button type="submit">Submit</button>
+      <p id="responseMsg"></p>
+    </form>
+  </div>
+
+  <script>
+    const form = document.getElementById('registrationForm');
+    const responseMsg = document.getElementById('responseMsg');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const formData = new FormData(form);
+      const data = Object.fromEntries(formData.entries());
+
+      const res = await fetch('/register', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+      });
+
+      const result = await res.json();
+      responseMsg.textContent = result.message;
+      if (res.ok) form.reset();
+    });
+  </script>
+</body>
+</html>
